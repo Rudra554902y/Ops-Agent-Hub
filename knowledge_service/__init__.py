@@ -1,0 +1,1 @@
+from knowledge_service.service import knowledge_service
