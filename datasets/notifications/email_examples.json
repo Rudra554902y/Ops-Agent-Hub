@@ -1,0 +1,12 @@
+{
+  "acknowledgement": {
+    "subject": "Confirmation: Support Ticket TKT-RESOLVE-1002 Received",
+    "to": "user_2@aethera.com",
+    "html_body": "\n        <p>Hello,</p>\n        <p>Your support request has been successfully received.</p>\n        <p><strong>Ticket ID:</strong> TKT-RESOLVE-1002</p>\n        <p><strong>Title:</strong> MFA device registration failure #2</p>\n        <p><strong>Status:</strong> processing</p>\n        <p>You can monitor the progress of your request at any time using the following secure link:</p>\n        <p><a href=\"http://localhost:3000/Ticket_Tracking?token=yN9L0sF2a_8aX_dummy_token\">Track Ticket Progress</a></p>\n        "
+  },
+  "resolved": {
+    "subject": "Resolution for Support Ticket TKT-RESOLVE-1002",
+    "to": "user_2@aethera.com",
+    "html_body": "\n        <p>Hello,</p>\n        <p>Your support request has been resolved.</p>\n        <p><strong>Ticket ID:</strong> TKT-RESOLVE-1002</p>\n        <p><strong>Title:</strong> MFA device registration failure #2</p>\n        <p>Click below to view the complete resolution response securely:</p>\n        <p><a href=\"http://localhost:3000/Ticket_Tracking?token=yN9L0sF2a_8aX_dummy_token\">View Resolution</a></p>\n        "
+  }
+}

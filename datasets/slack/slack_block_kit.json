@@ -1,0 +1,41 @@
+{
+  "escalation_alert": {
+    "text": "\ud83d\udea8 Escalate Ticket TKT-ESCALATE-1004 for Human Review",
+    "blocks": [
+      {
+        "type": "section",
+        "text": {
+          "type": "mrkdwn",
+          "text": "\ud83d\udea8 *Ticket Escalation for Human Review* \n\n*Ticket ID:* `TKT-ESCALATE-1004`\n*Title:* Referencing screenshots not uploaded #4"
+        }
+      },
+      {
+        "type": "section",
+        "fields": [
+          {
+            "type": "mrkdwn",
+            "text": "*AI Confidence Score:*\n0.42"
+          },
+          {
+            "type": "mrkdwn",
+            "text": "*Escalation Reason:*\nscreenshots referenced but unavailable"
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "elements": [
+          {
+            "type": "button",
+            "text": {
+              "type": "plain_text",
+              "text": "Review Ticket Console"
+            },
+            "url": "http://localhost:3000/Human_Review?ticket_id=TKT-ESCALATE-1004",
+            "style": "primary"
+          }
+        ]
+      }
+    ]
+  }
+}

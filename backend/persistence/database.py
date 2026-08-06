@@ -1,8 +1,9 @@
 import sqlite3
 import json
 import logging
+import requests
 from typing import Optional, List
-from datetime import datetime
+from datetime import datetime, UTC
 from backend.config.settings import settings
 from backend.state.ticket_state import TicketState
 
@@ -26,6 +27,11 @@ def init_db() -> None:
                 updated_at TEXT
             )
         """)
+        # Create expression index for access_token lookup performance
+        conn.execute("""
+            CREATE INDEX IF NOT EXISTS idx_tickets_access_token 
+            ON tickets(json_extract(state_json, '$.access_token'))
+        """)
         conn.commit()
 
 def create_ticket(ticket: TicketState) -> None:
@@ -44,7 +50,11 @@ def create_ticket(ticket: TicketState) -> None:
 
 def update_ticket(ticket: TicketState) -> None:
     logger.info(f"Updating ticket {ticket.ticket_id} in database")
-    ticket.updated_at = datetime.utcnow()
+    
+    if ticket.status == "resolved" and not ticket.resolved_at:
+        ticket.resolved_at = datetime.now(UTC).isoformat()
+            
+    ticket.updated_at = datetime.now(UTC)
     state_json = ticket.model_dump_json()
     updated_str = ticket.updated_at.isoformat()
 
@@ -68,6 +78,18 @@ def get_ticket_by_thread(thread_id: str) -> Optional[TicketState]:
     logger.info(f"Retrieving ticket for thread {thread_id} from database")
     with get_db_connection() as conn:
         row = conn.execute("SELECT state_json FROM tickets WHERE thread_id = ?", (thread_id,)).fetchone()
+        if row:
+            state_data = json.loads(row["state_json"])
+            return TicketState(**state_data)
+    return None
+
+def get_ticket_by_token(access_token: str) -> Optional[TicketState]:
+    logger.info("Retrieving ticket by access token")
+    with get_db_connection() as conn:
+        row = conn.execute(
+            "SELECT state_json FROM tickets WHERE json_extract(state_json, '$.access_token') = ?",
+            (access_token,)
+        ).fetchone()
         if row:
             state_data = json.loads(row["state_json"])
             return TicketState(**state_data)

@@ -1,3 +1,4 @@
+import logging
 from langgraph.graph import StateGraph, END
 from backend.state.ticket_state import TicketState
 from backend.persistence import database
@@ -8,26 +9,47 @@ from backend.graph.router import route_after_validation
 from backend.config.constants import (
     NODE_TRIAGE, NODE_KNOWLEDGE, NODE_ACTION, NODE_VALIDATION, STATUS_RESOLVED, STATUS_WAITING_HUMAN
 )
+from local_mcp.tools.tools import send_resolution_tool, notify_human_tool
+
+logger = logging.getLogger("WorkflowNodes")
 
 def resolve_ticket_node(state: TicketState) -> dict:
-    # Action node to resolve ticket
-    # In Day 2 we will trigger MCP send_resolution()
     new_state = {
         "status": STATUS_RESOLVED
     }
-    # Update SQLite database
-    state_to_update = state.copy(update=new_state)
+    state_to_update = state.model_copy(update=new_state)
     database.update_ticket(state_to_update)
+    
+    try:
+        send_resolution_tool(
+            ticket_id=state.ticket_id,
+            response_text=state.draft_response or "Resolved.",
+            title=state.title,
+            user_email=state.user_email,
+            access_token=state.access_token
+        )
+    except Exception as e:
+        logger.error(f"Resolution notification tool call failed: {e}")
+        
     return new_state
 
 def escalate_ticket_node(state: TicketState) -> dict:
-    # Action node to escalate ticket
-    # In Day 2 we will trigger SQLite Checkpoint and MCP notify_human() (Slack notification)
     new_state = {
         "status": STATUS_WAITING_HUMAN
     }
-    state_to_update = state.copy(update=new_state)
+    state_to_update = state.model_copy(update=new_state)
     database.update_ticket(state_to_update)
+    
+    try:
+        notify_human_tool(
+            ticket_id=state.ticket_id,
+            title=state.title,
+            confidence=state.resolution_confidence or 0.0,
+            reason=state.escalation_reason or "Low confidence"
+        )
+    except Exception as e:
+        logger.error(f"Escalation notification tool call failed: {e}")
+        
     return new_state
 
 def build_workflow() -> StateGraph:

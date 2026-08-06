@@ -9,7 +9,6 @@ import pandas as pd
 from pptx import Presentation
 from typing import List, Dict, Any, Optional
 from datetime import datetime
-from sentence_transformers import SentenceTransformer
 import chromadb
 
 from google import genai
@@ -19,18 +18,46 @@ from backend.config.settings import settings
 logger = logging.getLogger("KnowledgeService")
 
 # ==========================================
-# 1. Embedding Service (Local SentenceTransformer)
+# 1. Embedding Service (Gemini text-embedding-004)
 # ==========================================
 class EmbeddingService:
     def __init__(self) -> None:
-        logger.info(f"Loading SentenceTransformer model: {settings.embedding_model}")
-        self.model = SentenceTransformer(settings.embedding_model)
+        logger.info("Initializing Gemini Embedding Service using text-embedding-004")
+        self._client = None
+
+    @property
+    def client(self) -> genai.Client:
+        if self._client is None:
+            self._client = genai.Client(api_key=settings.gemini_api_key)
+        return self._client
 
     def embed_query(self, text: str) -> List[float]:
-        return self.model.encode([text])[0].tolist()
+        if not settings.gemini_api_key:
+            logger.warning("GEMINI_API_KEY not configured. Returning dummy query embedding.")
+            return [0.0] * 768
+        try:
+            response = self.client.models.embed_content(
+                model="text-embedding-004",
+                contents=text
+            )
+            return response.embeddings[0].values
+        except Exception as e:
+            logger.warning(f"Gemini API embed_content failed: {e}. Returning dummy query embedding.")
+            return [0.0] * 768
 
     def embed_queries(self, texts: List[str]) -> List[List[float]]:
-        return self.model.encode(texts).tolist()
+        if not settings.gemini_api_key:
+            logger.warning("GEMINI_API_KEY not configured. Returning dummy queries embeddings.")
+            return [[0.0] * 768 for _ in texts]
+        try:
+            response = self.client.models.embed_content(
+                model="text-embedding-004",
+                contents=texts
+            )
+            return [emb.values for emb in response.embeddings]
+        except Exception as e:
+            logger.warning(f"Gemini API batch embed_content failed: {e}. Returning dummy queries embeddings.")
+            return [[0.0] * 768 for _ in texts]
 
 embedding_service = EmbeddingService()
 
@@ -215,50 +242,15 @@ document_loader = DocumentLoader()
 
 
 # ==========================================
-# 3. Simple Recursive Character Splitter
+# 3. Recursive Character Splitter (Refactored to langchain-text-splitters)
 # ==========================================
-class RecursiveTextSplitter:
-    def __init__(self, chunk_size: int = 1000, chunk_overlap: int = 100) -> None:
-        self.chunk_size = chunk_size
-        self.chunk_overlap = chunk_overlap
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-    def split_text(self, text: str) -> List[str]:
-        if len(text) <= self.chunk_size:
-            return [text]
-        
-        # Simple splitting logic
-        separators = ["\n\n", "\n", ". ", " ", ""]
-        final_chunks = []
-        
-        def _split(t: str, seps: List[str]) -> None:
-            if len(t) <= self.chunk_size or not seps:
-                if t.strip():
-                    final_chunks.append(t.strip())
-                return
-            
-            sep = seps[0]
-            parts = t.split(sep)
-            current_chunk = ""
-            
-            for part in parts:
-                if current_chunk and len(current_chunk) + len(sep) + len(part) > self.chunk_size:
-                    final_chunks.append(current_chunk.strip())
-                    # Overlap handling
-                    overlap_start = max(0, len(current_chunk) - self.chunk_overlap)
-                    current_chunk = current_chunk[overlap_start:] + sep + part
-                else:
-                    if current_chunk:
-                        current_chunk += sep + part
-                    else:
-                        current_chunk = part
-            
-            if current_chunk.strip():
-                final_chunks.append(current_chunk.strip())
-                
-        _split(text, separators)
-        return final_chunks
-
-splitter = RecursiveTextSplitter()
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=1000,
+    chunk_overlap=100,
+    length_function=len
+)
 
 
 # ==========================================
