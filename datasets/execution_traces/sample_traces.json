@@ -1,0 +1,98 @@
+{
+  "successful_resolution": {
+    "thread_id": "thread-success-01",
+    "current_status": "resolved",
+    "trace": [
+      {
+        "node": "START",
+        "status": "SUCCESS",
+        "time": "2026-08-05T10:00:00Z",
+        "duration_ms": 0,
+        "message": "Ticket created: SSO Login Loop"
+      },
+      {
+        "node": "TriageAgent",
+        "status": "SUCCESS",
+        "time": "2026-08-05T10:00:02Z",
+        "duration_ms": 1200,
+        "message": "Categorized as Authentication, Severity: low, Confidence: 0.95"
+      },
+      {
+        "node": "KnowledgeAgent",
+        "status": "SUCCESS",
+        "time": "2026-08-05T10:00:04Z",
+        "duration_ms": 800,
+        "message": "Query: SSO Login Loop portal login spinner. Found 1 document: SSO_Login_Loop_SOP.md"
+      },
+      {
+        "node": "ActionAgent",
+        "status": "SUCCESS",
+        "time": "2026-08-05T10:00:06Z",
+        "duration_ms": 1500,
+        "message": "Draft response generated. Confidence: 0.92"
+      },
+      {
+        "node": "ValidationAgent",
+        "status": "SUCCESS",
+        "time": "2026-08-05T10:00:08Z",
+        "duration_ms": 1000,
+        "message": "Validation: Decision=Resolve, Reason=High confidence and retrieval alignment"
+      },
+      {
+        "node": "ResolveTicket",
+        "status": "SUCCESS",
+        "time": "2026-08-05T10:00:09Z",
+        "duration_ms": 200,
+        "message": "Ticket status updated to resolved in database. Resolution email dispatched."
+      }
+    ]
+  },
+  "low_confidence_retrieval": {
+    "thread_id": "thread-lowconf-02",
+    "current_status": "waiting_human",
+    "trace": [
+      {
+        "node": "START",
+        "status": "SUCCESS",
+        "time": "2026-08-05T10:10:00Z",
+        "duration_ms": 0,
+        "message": "Ticket created: Unknown ERP system error"
+      },
+      {
+        "node": "TriageAgent",
+        "status": "SUCCESS",
+        "time": "2026-08-05T10:10:02Z",
+        "duration_ms": 1100,
+        "message": "Categorized as Applications, Severity: medium, Confidence: 0.88"
+      },
+      {
+        "node": "KnowledgeAgent",
+        "status": "SUCCESS",
+        "time": "2026-08-05T10:10:04Z",
+        "duration_ms": 900,
+        "message": "Query: Aethera Enterprise System AES error AE-ERR-9999. Found 0 matching documents."
+      },
+      {
+        "node": "ActionAgent",
+        "status": "SUCCESS",
+        "time": "2026-08-05T10:10:06Z",
+        "duration_ms": 1300,
+        "message": "Draft response generated: Suggest contact system admin. Confidence: 0.35"
+      },
+      {
+        "node": "ValidationAgent",
+        "status": "SUCCESS",
+        "time": "2026-08-05T10:10:07Z",
+        "duration_ms": 1000,
+        "message": "Validation: Decision=Escalate, Reason=Confidence 0.35 is below resolution threshold of 0.80"
+      },
+      {
+        "node": "EscalateTicket",
+        "status": "SUCCESS",
+        "time": "2026-08-05T10:10:08Z",
+        "duration_ms": 300,
+        "message": "Ticket status updated to waiting_human in database. Slack alert notified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+.env
+tests/
+
+__pycache__/
+*.pyc
+*.pyo
+*.sqlite3
+*.db
+chroma_db/
+test.pdf

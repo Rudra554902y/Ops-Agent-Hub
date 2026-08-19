@@ -1,0 +1,2 @@
+from knowledge_service.service import knowledge_service
+from knowledge_service.update_agent import KnowledgeUpdateAgent
