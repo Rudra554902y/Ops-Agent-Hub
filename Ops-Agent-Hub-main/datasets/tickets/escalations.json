@@ -1,0 +1,322 @@
+[
+  {
+    "ticket_id": "TKT-ESCALATE-1000",
+    "title": "ESCALATED: Multiple issues: VPN and Outlook and Database down #0",
+    "description": "Hi Support, My VPN times out, Outlook cannot sync, and my test PostgreSQL server shows access denied. All failed at the same time.. Email: specialist_0@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1001",
+    "title": "ESCALATED: Contradictory network card symptoms #1",
+    "description": "Hi Support, My network card shows active link but ping fails. IP address is loopback but browser connects to local cache. Unsure how to proceed.. Email: specialist_1@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1002",
+    "title": "ESCALATED: ERP System shows unknown error code #2",
+    "description": "Hi Support, When opening Aethera Enterprise System (AES), I get unknown error code 'AE-ERR-9999'. Not listed in the wiki database.. Email: specialist_2@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1003",
+    "title": "ESCALATED: Missing permission to delete production database schema #3",
+    "description": "Hi Support, I need to drop the table space ae-production-schema on ae-prod-db-01.aethera.internal but getting access forbidden.. Email: specialist_3@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1004",
+    "title": "ESCALATED: Referencing screenshots not uploaded #4",
+    "description": "Hi Support, I am getting the error shown in the attached screenshot. Please tell me how to resolve this. (No attachments exist).. Email: specialist_4@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1005",
+    "title": "ESCALATED: Policy approval required for database migration override #5",
+    "description": "Hi Support, Requesting manual DB override bypass for testing payroll records on Postgres. Need manager policy clearance.. Email: specialist_5@aethera.com.",
+    "expected_category": "Security",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1006",
+    "title": "ESCALATED: Reset MFA for CEO domain account #6",
+    "description": "Hi Support, Please reset the multi-factor authentication tokens immediately for CEO domain user 'ceo.account@aethera.com'.. Email: specialist_6@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1007",
+    "title": "ESCALATED: Conflict of account ownership for manager mailbox #7",
+    "description": "Hi Support, I have inherited the team but cannot access mailbox for retired manager. Need proxy access rights.. Email: specialist_7@aethera.com.",
+    "expected_category": "Applications",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1008",
+    "title": "ESCALATED: Manager approval required for AWS resource creation #8",
+    "description": "Hi Support, Requesting 5 new production c5.4xlarge EC2 instances. Need infrastructure budget clearance.. Email: specialist_8@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1009",
+    "title": "ESCALATED: Multiple issues: VPN and Outlook and Database down #9",
+    "description": "Hi Support, My VPN times out, Outlook cannot sync, and my test PostgreSQL server shows access denied. All failed at the same time.. Email: specialist_9@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1010",
+    "title": "ESCALATED: Contradictory network card symptoms #10",
+    "description": "Hi Support, My network card shows active link but ping fails. IP address is loopback but browser connects to local cache. Unsure how to proceed.. Email: specialist_10@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1011",
+    "title": "ESCALATED: ERP System shows unknown error code #11",
+    "description": "Hi Support, When opening Aethera Enterprise System (AES), I get unknown error code 'AE-ERR-9999'. Not listed in the wiki database.. Email: specialist_11@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1012",
+    "title": "ESCALATED: Missing permission to delete production database schema #12",
+    "description": "Hi Support, I need to drop the table space ae-production-schema on ae-prod-db-01.aethera.internal but getting access forbidden.. Email: specialist_12@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1013",
+    "title": "ESCALATED: Referencing screenshots not uploaded #13",
+    "description": "Hi Support, I am getting the error shown in the attached screenshot. Please tell me how to resolve this. (No attachments exist).. Email: specialist_13@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1014",
+    "title": "ESCALATED: Policy approval required for database migration override #14",
+    "description": "Hi Support, Requesting manual DB override bypass for testing payroll records on Postgres. Need manager policy clearance.. Email: specialist_14@aethera.com.",
+    "expected_category": "Security",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1015",
+    "title": "ESCALATED: Reset MFA for CEO domain account #15",
+    "description": "Hi Support, Please reset the multi-factor authentication tokens immediately for CEO domain user 'ceo.account@aethera.com'.. Email: specialist_15@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1016",
+    "title": "ESCALATED: Conflict of account ownership for manager mailbox #16",
+    "description": "Hi Support, I have inherited the team but cannot access mailbox for retired manager. Need proxy access rights.. Email: specialist_16@aethera.com.",
+    "expected_category": "Applications",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1017",
+    "title": "ESCALATED: Manager approval required for AWS resource creation #17",
+    "description": "Hi Support, Requesting 5 new production c5.4xlarge EC2 instances. Need infrastructure budget clearance.. Email: specialist_17@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1018",
+    "title": "ESCALATED: Multiple issues: VPN and Outlook and Database down #18",
+    "description": "Hi Support, My VPN times out, Outlook cannot sync, and my test PostgreSQL server shows access denied. All failed at the same time.. Email: specialist_18@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1019",
+    "title": "ESCALATED: Contradictory network card symptoms #19",
+    "description": "Hi Support, My network card shows active link but ping fails. IP address is loopback but browser connects to local cache. Unsure how to proceed.. Email: specialist_19@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1020",
+    "title": "ESCALATED: ERP System shows unknown error code #20",
+    "description": "Hi Support, When opening Aethera Enterprise System (AES), I get unknown error code 'AE-ERR-9999'. Not listed in the wiki database.. Email: specialist_20@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1021",
+    "title": "ESCALATED: Missing permission to delete production database schema #21",
+    "description": "Hi Support, I need to drop the table space ae-production-schema on ae-prod-db-01.aethera.internal but getting access forbidden.. Email: specialist_21@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1022",
+    "title": "ESCALATED: Referencing screenshots not uploaded #22",
+    "description": "Hi Support, I am getting the error shown in the attached screenshot. Please tell me how to resolve this. (No attachments exist).. Email: specialist_22@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1023",
+    "title": "ESCALATED: Policy approval required for database migration override #23",
+    "description": "Hi Support, Requesting manual DB override bypass for testing payroll records on Postgres. Need manager policy clearance.. Email: specialist_23@aethera.com.",
+    "expected_category": "Security",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1024",
+    "title": "ESCALATED: Reset MFA for CEO domain account #24",
+    "description": "Hi Support, Please reset the multi-factor authentication tokens immediately for CEO domain user 'ceo.account@aethera.com'.. Email: specialist_24@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1025",
+    "title": "ESCALATED: Conflict of account ownership for manager mailbox #25",
+    "description": "Hi Support, I have inherited the team but cannot access mailbox for retired manager. Need proxy access rights.. Email: specialist_25@aethera.com.",
+    "expected_category": "Applications",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1026",
+    "title": "ESCALATED: Manager approval required for AWS resource creation #26",
+    "description": "Hi Support, Requesting 5 new production c5.4xlarge EC2 instances. Need infrastructure budget clearance.. Email: specialist_26@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1027",
+    "title": "ESCALATED: Multiple issues: VPN and Outlook and Database down #27",
+    "description": "Hi Support, My VPN times out, Outlook cannot sync, and my test PostgreSQL server shows access denied. All failed at the same time.. Email: specialist_27@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1028",
+    "title": "ESCALATED: Contradictory network card symptoms #28",
+    "description": "Hi Support, My network card shows active link but ping fails. IP address is loopback but browser connects to local cache. Unsure how to proceed.. Email: specialist_28@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1029",
+    "title": "ESCALATED: ERP System shows unknown error code #29",
+    "description": "Hi Support, When opening Aethera Enterprise System (AES), I get unknown error code 'AE-ERR-9999'. Not listed in the wiki database.. Email: specialist_29@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1030",
+    "title": "ESCALATED: Missing permission to delete production database schema #30",
+    "description": "Hi Support, I need to drop the table space ae-production-schema on ae-prod-db-01.aethera.internal but getting access forbidden.. Email: specialist_30@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1031",
+    "title": "ESCALATED: Referencing screenshots not uploaded #31",
+    "description": "Hi Support, I am getting the error shown in the attached screenshot. Please tell me how to resolve this. (No attachments exist).. Email: specialist_31@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1032",
+    "title": "ESCALATED: Policy approval required for database migration override #32",
+    "description": "Hi Support, Requesting manual DB override bypass for testing payroll records on Postgres. Need manager policy clearance.. Email: specialist_32@aethera.com.",
+    "expected_category": "Security",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1033",
+    "title": "ESCALATED: Reset MFA for CEO domain account #33",
+    "description": "Hi Support, Please reset the multi-factor authentication tokens immediately for CEO domain user 'ceo.account@aethera.com'.. Email: specialist_33@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1034",
+    "title": "ESCALATED: Conflict of account ownership for manager mailbox #34",
+    "description": "Hi Support, I have inherited the team but cannot access mailbox for retired manager. Need proxy access rights.. Email: specialist_34@aethera.com.",
+    "expected_category": "Applications",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1035",
+    "title": "ESCALATED: Manager approval required for AWS resource creation #35",
+    "description": "Hi Support, Requesting 5 new production c5.4xlarge EC2 instances. Need infrastructure budget clearance.. Email: specialist_35@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1036",
+    "title": "ESCALATED: Multiple issues: VPN and Outlook and Database down #36",
+    "description": "Hi Support, My VPN times out, Outlook cannot sync, and my test PostgreSQL server shows access denied. All failed at the same time.. Email: specialist_36@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1037",
+    "title": "ESCALATED: Contradictory network card symptoms #37",
+    "description": "Hi Support, My network card shows active link but ping fails. IP address is loopback but browser connects to local cache. Unsure how to proceed.. Email: specialist_37@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1038",
+    "title": "ESCALATED: ERP System shows unknown error code #38",
+    "description": "Hi Support, When opening Aethera Enterprise System (AES), I get unknown error code 'AE-ERR-9999'. Not listed in the wiki database.. Email: specialist_38@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1039",
+    "title": "ESCALATED: Missing permission to delete production database schema #39",
+    "description": "Hi Support, I need to drop the table space ae-production-schema on ae-prod-db-01.aethera.internal but getting access forbidden.. Email: specialist_39@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  }
+]

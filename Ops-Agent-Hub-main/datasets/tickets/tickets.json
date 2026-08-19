@@ -1,0 +1,1202 @@
+[
+  {
+    "ticket_id": "TKT-RESOLVE-1000",
+    "title": "VPN connection timeouts on vpn.aethera.com #0",
+    "description": "Hello Service Desk, I am trying to connect to the EMEA gateway vpn.aethera.com but getting connection timeout 0x800C000B after 30 seconds. Help!. My Aethera email is user_0@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1001",
+    "title": "SSO Login Loop on portals #1",
+    "description": "Hello Service Desk, Every time I go to https://sso.aethera.net, the page reloads forever and shows an endless spinner on Chrome. I need to check my shifts.. My Aethera email is user_1@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1002",
+    "title": "MFA device registration failure #2",
+    "description": "Hello Service Desk, I am trying to register my new iPhone for MFA but the verification SMS is never delivered to my phone. Please advise.. My Aethera email is user_2@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1003",
+    "title": "Outlook Exchange Sync Failure #3",
+    "description": "Hello Service Desk, My Outlook client on Windows is showing Disconnected. It has not synchronized with the Exchange servers since yesterday.. My Aethera email is user_3@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1004",
+    "title": "Corporate Wi-Fi certificate validation error #4",
+    "description": "Hello Service Desk, When connecting to the corporate Wi-Fi Aethera-Secure, my macOS client warns that the server certificate is untrusted and rejects connection.. My Aethera email is user_4@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1005",
+    "title": "AWS EC2 instance connection failed #5",
+    "description": "Hello Service Desk, I cannot SSH into production EC2 instance running in our Kubernetes VPC. Getting host resolution latency timeout.. My Aethera email is user_5@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1006",
+    "title": "PostgreSQL database deadlocks in production #6",
+    "description": "Hello Service Desk, We are getting Event ID 4096 deadlock indicators on ae-prod-db-01.aethera.internal cluster. Need to clear locks.. My Aethera email is user_6@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1007",
+    "title": "Kubernetes deployment crash loop backoff #7",
+    "description": "Hello Service Desk, The deployment aethera-client-agent in namespace ae-production is failing with CrashLoopBackOff error. Need rollback steps.. My Aethera email is user_7@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1008",
+    "title": "Office 365 Cloud Access locked #8",
+    "description": "Hello Service Desk, Getting 403 Gateway Forbidden when accessing Office 365 dashboard from split-tunnel configurations. Please resolve.. My Aethera email is user_8@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1009",
+    "title": "Jenkins Pipeline build failed #9",
+    "description": "Hello Service Desk, My build task aethera-cicd-main is failing with permission lock errors while trying to write artifacts. Need server restart.. My Aethera email is user_9@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1010",
+    "title": "VPN connection timeouts on vpn.aethera.com #10",
+    "description": "Hello Service Desk, I am trying to connect to the EMEA gateway vpn.aethera.com but getting connection timeout 0x800C000B after 30 seconds. Help!. My Aethera email is user_10@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1011",
+    "title": "SSO Login Loop on portals #11",
+    "description": "Hello Service Desk, Every time I go to https://sso.aethera.net, the page reloads forever and shows an endless spinner on Chrome. I need to check my shifts.. My Aethera email is user_11@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1012",
+    "title": "MFA device registration failure #12",
+    "description": "Hello Service Desk, I am trying to register my new iPhone for MFA but the verification SMS is never delivered to my phone. Please advise.. My Aethera email is user_12@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1013",
+    "title": "Outlook Exchange Sync Failure #13",
+    "description": "Hello Service Desk, My Outlook client on Windows is showing Disconnected. It has not synchronized with the Exchange servers since yesterday.. My Aethera email is user_13@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1014",
+    "title": "Corporate Wi-Fi certificate validation error #14",
+    "description": "Hello Service Desk, When connecting to the corporate Wi-Fi Aethera-Secure, my macOS client warns that the server certificate is untrusted and rejects connection.. My Aethera email is user_14@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1015",
+    "title": "AWS EC2 instance connection failed #15",
+    "description": "Hello Service Desk, I cannot SSH into production EC2 instance running in our Kubernetes VPC. Getting host resolution latency timeout.. My Aethera email is user_15@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1016",
+    "title": "PostgreSQL database deadlocks in production #16",
+    "description": "Hello Service Desk, We are getting Event ID 4096 deadlock indicators on ae-prod-db-01.aethera.internal cluster. Need to clear locks.. My Aethera email is user_16@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1017",
+    "title": "Kubernetes deployment crash loop backoff #17",
+    "description": "Hello Service Desk, The deployment aethera-client-agent in namespace ae-production is failing with CrashLoopBackOff error. Need rollback steps.. My Aethera email is user_17@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1018",
+    "title": "Office 365 Cloud Access locked #18",
+    "description": "Hello Service Desk, Getting 403 Gateway Forbidden when accessing Office 365 dashboard from split-tunnel configurations. Please resolve.. My Aethera email is user_18@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1019",
+    "title": "Jenkins Pipeline build failed #19",
+    "description": "Hello Service Desk, My build task aethera-cicd-main is failing with permission lock errors while trying to write artifacts. Need server restart.. My Aethera email is user_19@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1020",
+    "title": "VPN connection timeouts on vpn.aethera.com #20",
+    "description": "Hello Service Desk, I am trying to connect to the EMEA gateway vpn.aethera.com but getting connection timeout 0x800C000B after 30 seconds. Help!. My Aethera email is user_20@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1021",
+    "title": "SSO Login Loop on portals #21",
+    "description": "Hello Service Desk, Every time I go to https://sso.aethera.net, the page reloads forever and shows an endless spinner on Chrome. I need to check my shifts.. My Aethera email is user_21@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1022",
+    "title": "MFA device registration failure #22",
+    "description": "Hello Service Desk, I am trying to register my new iPhone for MFA but the verification SMS is never delivered to my phone. Please advise.. My Aethera email is user_22@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1023",
+    "title": "Outlook Exchange Sync Failure #23",
+    "description": "Hello Service Desk, My Outlook client on Windows is showing Disconnected. It has not synchronized with the Exchange servers since yesterday.. My Aethera email is user_23@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1024",
+    "title": "Corporate Wi-Fi certificate validation error #24",
+    "description": "Hello Service Desk, When connecting to the corporate Wi-Fi Aethera-Secure, my macOS client warns that the server certificate is untrusted and rejects connection.. My Aethera email is user_24@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1025",
+    "title": "AWS EC2 instance connection failed #25",
+    "description": "Hello Service Desk, I cannot SSH into production EC2 instance running in our Kubernetes VPC. Getting host resolution latency timeout.. My Aethera email is user_25@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1026",
+    "title": "PostgreSQL database deadlocks in production #26",
+    "description": "Hello Service Desk, We are getting Event ID 4096 deadlock indicators on ae-prod-db-01.aethera.internal cluster. Need to clear locks.. My Aethera email is user_26@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1027",
+    "title": "Kubernetes deployment crash loop backoff #27",
+    "description": "Hello Service Desk, The deployment aethera-client-agent in namespace ae-production is failing with CrashLoopBackOff error. Need rollback steps.. My Aethera email is user_27@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1028",
+    "title": "Office 365 Cloud Access locked #28",
+    "description": "Hello Service Desk, Getting 403 Gateway Forbidden when accessing Office 365 dashboard from split-tunnel configurations. Please resolve.. My Aethera email is user_28@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1029",
+    "title": "Jenkins Pipeline build failed #29",
+    "description": "Hello Service Desk, My build task aethera-cicd-main is failing with permission lock errors while trying to write artifacts. Need server restart.. My Aethera email is user_29@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1030",
+    "title": "VPN connection timeouts on vpn.aethera.com #30",
+    "description": "Hello Service Desk, I am trying to connect to the EMEA gateway vpn.aethera.com but getting connection timeout 0x800C000B after 30 seconds. Help!. My Aethera email is user_30@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1031",
+    "title": "SSO Login Loop on portals #31",
+    "description": "Hello Service Desk, Every time I go to https://sso.aethera.net, the page reloads forever and shows an endless spinner on Chrome. I need to check my shifts.. My Aethera email is user_31@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1032",
+    "title": "MFA device registration failure #32",
+    "description": "Hello Service Desk, I am trying to register my new iPhone for MFA but the verification SMS is never delivered to my phone. Please advise.. My Aethera email is user_32@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1033",
+    "title": "Outlook Exchange Sync Failure #33",
+    "description": "Hello Service Desk, My Outlook client on Windows is showing Disconnected. It has not synchronized with the Exchange servers since yesterday.. My Aethera email is user_33@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1034",
+    "title": "Corporate Wi-Fi certificate validation error #34",
+    "description": "Hello Service Desk, When connecting to the corporate Wi-Fi Aethera-Secure, my macOS client warns that the server certificate is untrusted and rejects connection.. My Aethera email is user_34@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1035",
+    "title": "AWS EC2 instance connection failed #35",
+    "description": "Hello Service Desk, I cannot SSH into production EC2 instance running in our Kubernetes VPC. Getting host resolution latency timeout.. My Aethera email is user_35@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1036",
+    "title": "PostgreSQL database deadlocks in production #36",
+    "description": "Hello Service Desk, We are getting Event ID 4096 deadlock indicators on ae-prod-db-01.aethera.internal cluster. Need to clear locks.. My Aethera email is user_36@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1037",
+    "title": "Kubernetes deployment crash loop backoff #37",
+    "description": "Hello Service Desk, The deployment aethera-client-agent in namespace ae-production is failing with CrashLoopBackOff error. Need rollback steps.. My Aethera email is user_37@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1038",
+    "title": "Office 365 Cloud Access locked #38",
+    "description": "Hello Service Desk, Getting 403 Gateway Forbidden when accessing Office 365 dashboard from split-tunnel configurations. Please resolve.. My Aethera email is user_38@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1039",
+    "title": "Jenkins Pipeline build failed #39",
+    "description": "Hello Service Desk, My build task aethera-cicd-main is failing with permission lock errors while trying to write artifacts. Need server restart.. My Aethera email is user_39@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1040",
+    "title": "VPN connection timeouts on vpn.aethera.com #40",
+    "description": "Hello Service Desk, I am trying to connect to the EMEA gateway vpn.aethera.com but getting connection timeout 0x800C000B after 30 seconds. Help!. My Aethera email is user_40@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1041",
+    "title": "SSO Login Loop on portals #41",
+    "description": "Hello Service Desk, Every time I go to https://sso.aethera.net, the page reloads forever and shows an endless spinner on Chrome. I need to check my shifts.. My Aethera email is user_41@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1042",
+    "title": "MFA device registration failure #42",
+    "description": "Hello Service Desk, I am trying to register my new iPhone for MFA but the verification SMS is never delivered to my phone. Please advise.. My Aethera email is user_42@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1043",
+    "title": "Outlook Exchange Sync Failure #43",
+    "description": "Hello Service Desk, My Outlook client on Windows is showing Disconnected. It has not synchronized with the Exchange servers since yesterday.. My Aethera email is user_43@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1044",
+    "title": "Corporate Wi-Fi certificate validation error #44",
+    "description": "Hello Service Desk, When connecting to the corporate Wi-Fi Aethera-Secure, my macOS client warns that the server certificate is untrusted and rejects connection.. My Aethera email is user_44@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1045",
+    "title": "AWS EC2 instance connection failed #45",
+    "description": "Hello Service Desk, I cannot SSH into production EC2 instance running in our Kubernetes VPC. Getting host resolution latency timeout.. My Aethera email is user_45@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1046",
+    "title": "PostgreSQL database deadlocks in production #46",
+    "description": "Hello Service Desk, We are getting Event ID 4096 deadlock indicators on ae-prod-db-01.aethera.internal cluster. Need to clear locks.. My Aethera email is user_46@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1047",
+    "title": "Kubernetes deployment crash loop backoff #47",
+    "description": "Hello Service Desk, The deployment aethera-client-agent in namespace ae-production is failing with CrashLoopBackOff error. Need rollback steps.. My Aethera email is user_47@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1048",
+    "title": "Office 365 Cloud Access locked #48",
+    "description": "Hello Service Desk, Getting 403 Gateway Forbidden when accessing Office 365 dashboard from split-tunnel configurations. Please resolve.. My Aethera email is user_48@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1049",
+    "title": "Jenkins Pipeline build failed #49",
+    "description": "Hello Service Desk, My build task aethera-cicd-main is failing with permission lock errors while trying to write artifacts. Need server restart.. My Aethera email is user_49@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1050",
+    "title": "VPN connection timeouts on vpn.aethera.com #50",
+    "description": "Hello Service Desk, I am trying to connect to the EMEA gateway vpn.aethera.com but getting connection timeout 0x800C000B after 30 seconds. Help!. My Aethera email is user_50@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1051",
+    "title": "SSO Login Loop on portals #51",
+    "description": "Hello Service Desk, Every time I go to https://sso.aethera.net, the page reloads forever and shows an endless spinner on Chrome. I need to check my shifts.. My Aethera email is user_51@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1052",
+    "title": "MFA device registration failure #52",
+    "description": "Hello Service Desk, I am trying to register my new iPhone for MFA but the verification SMS is never delivered to my phone. Please advise.. My Aethera email is user_52@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1053",
+    "title": "Outlook Exchange Sync Failure #53",
+    "description": "Hello Service Desk, My Outlook client on Windows is showing Disconnected. It has not synchronized with the Exchange servers since yesterday.. My Aethera email is user_53@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1054",
+    "title": "Corporate Wi-Fi certificate validation error #54",
+    "description": "Hello Service Desk, When connecting to the corporate Wi-Fi Aethera-Secure, my macOS client warns that the server certificate is untrusted and rejects connection.. My Aethera email is user_54@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1055",
+    "title": "AWS EC2 instance connection failed #55",
+    "description": "Hello Service Desk, I cannot SSH into production EC2 instance running in our Kubernetes VPC. Getting host resolution latency timeout.. My Aethera email is user_55@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1056",
+    "title": "PostgreSQL database deadlocks in production #56",
+    "description": "Hello Service Desk, We are getting Event ID 4096 deadlock indicators on ae-prod-db-01.aethera.internal cluster. Need to clear locks.. My Aethera email is user_56@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1057",
+    "title": "Kubernetes deployment crash loop backoff #57",
+    "description": "Hello Service Desk, The deployment aethera-client-agent in namespace ae-production is failing with CrashLoopBackOff error. Need rollback steps.. My Aethera email is user_57@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1058",
+    "title": "Office 365 Cloud Access locked #58",
+    "description": "Hello Service Desk, Getting 403 Gateway Forbidden when accessing Office 365 dashboard from split-tunnel configurations. Please resolve.. My Aethera email is user_58@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1059",
+    "title": "Jenkins Pipeline build failed #59",
+    "description": "Hello Service Desk, My build task aethera-cicd-main is failing with permission lock errors while trying to write artifacts. Need server restart.. My Aethera email is user_59@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1060",
+    "title": "VPN connection timeouts on vpn.aethera.com #60",
+    "description": "Hello Service Desk, I am trying to connect to the EMEA gateway vpn.aethera.com but getting connection timeout 0x800C000B after 30 seconds. Help!. My Aethera email is user_60@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1061",
+    "title": "SSO Login Loop on portals #61",
+    "description": "Hello Service Desk, Every time I go to https://sso.aethera.net, the page reloads forever and shows an endless spinner on Chrome. I need to check my shifts.. My Aethera email is user_61@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1062",
+    "title": "MFA device registration failure #62",
+    "description": "Hello Service Desk, I am trying to register my new iPhone for MFA but the verification SMS is never delivered to my phone. Please advise.. My Aethera email is user_62@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1063",
+    "title": "Outlook Exchange Sync Failure #63",
+    "description": "Hello Service Desk, My Outlook client on Windows is showing Disconnected. It has not synchronized with the Exchange servers since yesterday.. My Aethera email is user_63@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1064",
+    "title": "Corporate Wi-Fi certificate validation error #64",
+    "description": "Hello Service Desk, When connecting to the corporate Wi-Fi Aethera-Secure, my macOS client warns that the server certificate is untrusted and rejects connection.. My Aethera email is user_64@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1065",
+    "title": "AWS EC2 instance connection failed #65",
+    "description": "Hello Service Desk, I cannot SSH into production EC2 instance running in our Kubernetes VPC. Getting host resolution latency timeout.. My Aethera email is user_65@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1066",
+    "title": "PostgreSQL database deadlocks in production #66",
+    "description": "Hello Service Desk, We are getting Event ID 4096 deadlock indicators on ae-prod-db-01.aethera.internal cluster. Need to clear locks.. My Aethera email is user_66@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1067",
+    "title": "Kubernetes deployment crash loop backoff #67",
+    "description": "Hello Service Desk, The deployment aethera-client-agent in namespace ae-production is failing with CrashLoopBackOff error. Need rollback steps.. My Aethera email is user_67@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1068",
+    "title": "Office 365 Cloud Access locked #68",
+    "description": "Hello Service Desk, Getting 403 Gateway Forbidden when accessing Office 365 dashboard from split-tunnel configurations. Please resolve.. My Aethera email is user_68@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1069",
+    "title": "Jenkins Pipeline build failed #69",
+    "description": "Hello Service Desk, My build task aethera-cicd-main is failing with permission lock errors while trying to write artifacts. Need server restart.. My Aethera email is user_69@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1070",
+    "title": "VPN connection timeouts on vpn.aethera.com #70",
+    "description": "Hello Service Desk, I am trying to connect to the EMEA gateway vpn.aethera.com but getting connection timeout 0x800C000B after 30 seconds. Help!. My Aethera email is user_70@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1071",
+    "title": "SSO Login Loop on portals #71",
+    "description": "Hello Service Desk, Every time I go to https://sso.aethera.net, the page reloads forever and shows an endless spinner on Chrome. I need to check my shifts.. My Aethera email is user_71@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1072",
+    "title": "MFA device registration failure #72",
+    "description": "Hello Service Desk, I am trying to register my new iPhone for MFA but the verification SMS is never delivered to my phone. Please advise.. My Aethera email is user_72@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1073",
+    "title": "Outlook Exchange Sync Failure #73",
+    "description": "Hello Service Desk, My Outlook client on Windows is showing Disconnected. It has not synchronized with the Exchange servers since yesterday.. My Aethera email is user_73@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1074",
+    "title": "Corporate Wi-Fi certificate validation error #74",
+    "description": "Hello Service Desk, When connecting to the corporate Wi-Fi Aethera-Secure, my macOS client warns that the server certificate is untrusted and rejects connection.. My Aethera email is user_74@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1075",
+    "title": "AWS EC2 instance connection failed #75",
+    "description": "Hello Service Desk, I cannot SSH into production EC2 instance running in our Kubernetes VPC. Getting host resolution latency timeout.. My Aethera email is user_75@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1076",
+    "title": "PostgreSQL database deadlocks in production #76",
+    "description": "Hello Service Desk, We are getting Event ID 4096 deadlock indicators on ae-prod-db-01.aethera.internal cluster. Need to clear locks.. My Aethera email is user_76@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1077",
+    "title": "Kubernetes deployment crash loop backoff #77",
+    "description": "Hello Service Desk, The deployment aethera-client-agent in namespace ae-production is failing with CrashLoopBackOff error. Need rollback steps.. My Aethera email is user_77@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1078",
+    "title": "Office 365 Cloud Access locked #78",
+    "description": "Hello Service Desk, Getting 403 Gateway Forbidden when accessing Office 365 dashboard from split-tunnel configurations. Please resolve.. My Aethera email is user_78@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1079",
+    "title": "Jenkins Pipeline build failed #79",
+    "description": "Hello Service Desk, My build task aethera-cicd-main is failing with permission lock errors while trying to write artifacts. Need server restart.. My Aethera email is user_79@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1080",
+    "title": "VPN connection timeouts on vpn.aethera.com #80",
+    "description": "Hello Service Desk, I am trying to connect to the EMEA gateway vpn.aethera.com but getting connection timeout 0x800C000B after 30 seconds. Help!. My Aethera email is user_80@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1081",
+    "title": "SSO Login Loop on portals #81",
+    "description": "Hello Service Desk, Every time I go to https://sso.aethera.net, the page reloads forever and shows an endless spinner on Chrome. I need to check my shifts.. My Aethera email is user_81@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1082",
+    "title": "MFA device registration failure #82",
+    "description": "Hello Service Desk, I am trying to register my new iPhone for MFA but the verification SMS is never delivered to my phone. Please advise.. My Aethera email is user_82@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1083",
+    "title": "Outlook Exchange Sync Failure #83",
+    "description": "Hello Service Desk, My Outlook client on Windows is showing Disconnected. It has not synchronized with the Exchange servers since yesterday.. My Aethera email is user_83@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1084",
+    "title": "Corporate Wi-Fi certificate validation error #84",
+    "description": "Hello Service Desk, When connecting to the corporate Wi-Fi Aethera-Secure, my macOS client warns that the server certificate is untrusted and rejects connection.. My Aethera email is user_84@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1085",
+    "title": "AWS EC2 instance connection failed #85",
+    "description": "Hello Service Desk, I cannot SSH into production EC2 instance running in our Kubernetes VPC. Getting host resolution latency timeout.. My Aethera email is user_85@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1086",
+    "title": "PostgreSQL database deadlocks in production #86",
+    "description": "Hello Service Desk, We are getting Event ID 4096 deadlock indicators on ae-prod-db-01.aethera.internal cluster. Need to clear locks.. My Aethera email is user_86@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1087",
+    "title": "Kubernetes deployment crash loop backoff #87",
+    "description": "Hello Service Desk, The deployment aethera-client-agent in namespace ae-production is failing with CrashLoopBackOff error. Need rollback steps.. My Aethera email is user_87@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1088",
+    "title": "Office 365 Cloud Access locked #88",
+    "description": "Hello Service Desk, Getting 403 Gateway Forbidden when accessing Office 365 dashboard from split-tunnel configurations. Please resolve.. My Aethera email is user_88@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1089",
+    "title": "Jenkins Pipeline build failed #89",
+    "description": "Hello Service Desk, My build task aethera-cicd-main is failing with permission lock errors while trying to write artifacts. Need server restart.. My Aethera email is user_89@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1090",
+    "title": "VPN connection timeouts on vpn.aethera.com #90",
+    "description": "Hello Service Desk, I am trying to connect to the EMEA gateway vpn.aethera.com but getting connection timeout 0x800C000B after 30 seconds. Help!. My Aethera email is user_90@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1091",
+    "title": "SSO Login Loop on portals #91",
+    "description": "Hello Service Desk, Every time I go to https://sso.aethera.net, the page reloads forever and shows an endless spinner on Chrome. I need to check my shifts.. My Aethera email is user_91@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1092",
+    "title": "MFA device registration failure #92",
+    "description": "Hello Service Desk, I am trying to register my new iPhone for MFA but the verification SMS is never delivered to my phone. Please advise.. My Aethera email is user_92@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1093",
+    "title": "Outlook Exchange Sync Failure #93",
+    "description": "Hello Service Desk, My Outlook client on Windows is showing Disconnected. It has not synchronized with the Exchange servers since yesterday.. My Aethera email is user_93@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1094",
+    "title": "Corporate Wi-Fi certificate validation error #94",
+    "description": "Hello Service Desk, When connecting to the corporate Wi-Fi Aethera-Secure, my macOS client warns that the server certificate is untrusted and rejects connection.. My Aethera email is user_94@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1095",
+    "title": "AWS EC2 instance connection failed #95",
+    "description": "Hello Service Desk, I cannot SSH into production EC2 instance running in our Kubernetes VPC. Getting host resolution latency timeout.. My Aethera email is user_95@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1096",
+    "title": "PostgreSQL database deadlocks in production #96",
+    "description": "Hello Service Desk, We are getting Event ID 4096 deadlock indicators on ae-prod-db-01.aethera.internal cluster. Need to clear locks.. My Aethera email is user_96@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1097",
+    "title": "Kubernetes deployment crash loop backoff #97",
+    "description": "Hello Service Desk, The deployment aethera-client-agent in namespace ae-production is failing with CrashLoopBackOff error. Need rollback steps.. My Aethera email is user_97@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1098",
+    "title": "Office 365 Cloud Access locked #98",
+    "description": "Hello Service Desk, Getting 403 Gateway Forbidden when accessing Office 365 dashboard from split-tunnel configurations. Please resolve.. My Aethera email is user_98@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1099",
+    "title": "Jenkins Pipeline build failed #99",
+    "description": "Hello Service Desk, My build task aethera-cicd-main is failing with permission lock errors while trying to write artifacts. Need server restart.. My Aethera email is user_99@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1100",
+    "title": "VPN connection timeouts on vpn.aethera.com #100",
+    "description": "Hello Service Desk, I am trying to connect to the EMEA gateway vpn.aethera.com but getting connection timeout 0x800C000B after 30 seconds. Help!. My Aethera email is user_100@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1101",
+    "title": "SSO Login Loop on portals #101",
+    "description": "Hello Service Desk, Every time I go to https://sso.aethera.net, the page reloads forever and shows an endless spinner on Chrome. I need to check my shifts.. My Aethera email is user_101@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1102",
+    "title": "MFA device registration failure #102",
+    "description": "Hello Service Desk, I am trying to register my new iPhone for MFA but the verification SMS is never delivered to my phone. Please advise.. My Aethera email is user_102@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1103",
+    "title": "Outlook Exchange Sync Failure #103",
+    "description": "Hello Service Desk, My Outlook client on Windows is showing Disconnected. It has not synchronized with the Exchange servers since yesterday.. My Aethera email is user_103@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1104",
+    "title": "Corporate Wi-Fi certificate validation error #104",
+    "description": "Hello Service Desk, When connecting to the corporate Wi-Fi Aethera-Secure, my macOS client warns that the server certificate is untrusted and rejects connection.. My Aethera email is user_104@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1105",
+    "title": "AWS EC2 instance connection failed #105",
+    "description": "Hello Service Desk, I cannot SSH into production EC2 instance running in our Kubernetes VPC. Getting host resolution latency timeout.. My Aethera email is user_105@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1106",
+    "title": "PostgreSQL database deadlocks in production #106",
+    "description": "Hello Service Desk, We are getting Event ID 4096 deadlock indicators on ae-prod-db-01.aethera.internal cluster. Need to clear locks.. My Aethera email is user_106@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1107",
+    "title": "Kubernetes deployment crash loop backoff #107",
+    "description": "Hello Service Desk, The deployment aethera-client-agent in namespace ae-production is failing with CrashLoopBackOff error. Need rollback steps.. My Aethera email is user_107@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1108",
+    "title": "Office 365 Cloud Access locked #108",
+    "description": "Hello Service Desk, Getting 403 Gateway Forbidden when accessing Office 365 dashboard from split-tunnel configurations. Please resolve.. My Aethera email is user_108@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-RESOLVE-1109",
+    "title": "Jenkins Pipeline build failed #109",
+    "description": "Hello Service Desk, My build task aethera-cicd-main is failing with permission lock errors while trying to write artifacts. Need server restart.. My Aethera email is user_109@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "low",
+    "expected_outcome": "resolved"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1000",
+    "title": "ESCALATED: Multiple issues: VPN and Outlook and Database down #0",
+    "description": "Hi Support, My VPN times out, Outlook cannot sync, and my test PostgreSQL server shows access denied. All failed at the same time.. Email: specialist_0@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1001",
+    "title": "ESCALATED: Contradictory network card symptoms #1",
+    "description": "Hi Support, My network card shows active link but ping fails. IP address is loopback but browser connects to local cache. Unsure how to proceed.. Email: specialist_1@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1002",
+    "title": "ESCALATED: ERP System shows unknown error code #2",
+    "description": "Hi Support, When opening Aethera Enterprise System (AES), I get unknown error code 'AE-ERR-9999'. Not listed in the wiki database.. Email: specialist_2@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1003",
+    "title": "ESCALATED: Missing permission to delete production database schema #3",
+    "description": "Hi Support, I need to drop the table space ae-production-schema on ae-prod-db-01.aethera.internal but getting access forbidden.. Email: specialist_3@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1004",
+    "title": "ESCALATED: Referencing screenshots not uploaded #4",
+    "description": "Hi Support, I am getting the error shown in the attached screenshot. Please tell me how to resolve this. (No attachments exist).. Email: specialist_4@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1005",
+    "title": "ESCALATED: Policy approval required for database migration override #5",
+    "description": "Hi Support, Requesting manual DB override bypass for testing payroll records on Postgres. Need manager policy clearance.. Email: specialist_5@aethera.com.",
+    "expected_category": "Security",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1006",
+    "title": "ESCALATED: Reset MFA for CEO domain account #6",
+    "description": "Hi Support, Please reset the multi-factor authentication tokens immediately for CEO domain user 'ceo.account@aethera.com'.. Email: specialist_6@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1007",
+    "title": "ESCALATED: Conflict of account ownership for manager mailbox #7",
+    "description": "Hi Support, I have inherited the team but cannot access mailbox for retired manager. Need proxy access rights.. Email: specialist_7@aethera.com.",
+    "expected_category": "Applications",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1008",
+    "title": "ESCALATED: Manager approval required for AWS resource creation #8",
+    "description": "Hi Support, Requesting 5 new production c5.4xlarge EC2 instances. Need infrastructure budget clearance.. Email: specialist_8@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1009",
+    "title": "ESCALATED: Multiple issues: VPN and Outlook and Database down #9",
+    "description": "Hi Support, My VPN times out, Outlook cannot sync, and my test PostgreSQL server shows access denied. All failed at the same time.. Email: specialist_9@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1010",
+    "title": "ESCALATED: Contradictory network card symptoms #10",
+    "description": "Hi Support, My network card shows active link but ping fails. IP address is loopback but browser connects to local cache. Unsure how to proceed.. Email: specialist_10@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1011",
+    "title": "ESCALATED: ERP System shows unknown error code #11",
+    "description": "Hi Support, When opening Aethera Enterprise System (AES), I get unknown error code 'AE-ERR-9999'. Not listed in the wiki database.. Email: specialist_11@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1012",
+    "title": "ESCALATED: Missing permission to delete production database schema #12",
+    "description": "Hi Support, I need to drop the table space ae-production-schema on ae-prod-db-01.aethera.internal but getting access forbidden.. Email: specialist_12@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1013",
+    "title": "ESCALATED: Referencing screenshots not uploaded #13",
+    "description": "Hi Support, I am getting the error shown in the attached screenshot. Please tell me how to resolve this. (No attachments exist).. Email: specialist_13@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1014",
+    "title": "ESCALATED: Policy approval required for database migration override #14",
+    "description": "Hi Support, Requesting manual DB override bypass for testing payroll records on Postgres. Need manager policy clearance.. Email: specialist_14@aethera.com.",
+    "expected_category": "Security",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1015",
+    "title": "ESCALATED: Reset MFA for CEO domain account #15",
+    "description": "Hi Support, Please reset the multi-factor authentication tokens immediately for CEO domain user 'ceo.account@aethera.com'.. Email: specialist_15@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1016",
+    "title": "ESCALATED: Conflict of account ownership for manager mailbox #16",
+    "description": "Hi Support, I have inherited the team but cannot access mailbox for retired manager. Need proxy access rights.. Email: specialist_16@aethera.com.",
+    "expected_category": "Applications",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1017",
+    "title": "ESCALATED: Manager approval required for AWS resource creation #17",
+    "description": "Hi Support, Requesting 5 new production c5.4xlarge EC2 instances. Need infrastructure budget clearance.. Email: specialist_17@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1018",
+    "title": "ESCALATED: Multiple issues: VPN and Outlook and Database down #18",
+    "description": "Hi Support, My VPN times out, Outlook cannot sync, and my test PostgreSQL server shows access denied. All failed at the same time.. Email: specialist_18@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1019",
+    "title": "ESCALATED: Contradictory network card symptoms #19",
+    "description": "Hi Support, My network card shows active link but ping fails. IP address is loopback but browser connects to local cache. Unsure how to proceed.. Email: specialist_19@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1020",
+    "title": "ESCALATED: ERP System shows unknown error code #20",
+    "description": "Hi Support, When opening Aethera Enterprise System (AES), I get unknown error code 'AE-ERR-9999'. Not listed in the wiki database.. Email: specialist_20@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1021",
+    "title": "ESCALATED: Missing permission to delete production database schema #21",
+    "description": "Hi Support, I need to drop the table space ae-production-schema on ae-prod-db-01.aethera.internal but getting access forbidden.. Email: specialist_21@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1022",
+    "title": "ESCALATED: Referencing screenshots not uploaded #22",
+    "description": "Hi Support, I am getting the error shown in the attached screenshot. Please tell me how to resolve this. (No attachments exist).. Email: specialist_22@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1023",
+    "title": "ESCALATED: Policy approval required for database migration override #23",
+    "description": "Hi Support, Requesting manual DB override bypass for testing payroll records on Postgres. Need manager policy clearance.. Email: specialist_23@aethera.com.",
+    "expected_category": "Security",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1024",
+    "title": "ESCALATED: Reset MFA for CEO domain account #24",
+    "description": "Hi Support, Please reset the multi-factor authentication tokens immediately for CEO domain user 'ceo.account@aethera.com'.. Email: specialist_24@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1025",
+    "title": "ESCALATED: Conflict of account ownership for manager mailbox #25",
+    "description": "Hi Support, I have inherited the team but cannot access mailbox for retired manager. Need proxy access rights.. Email: specialist_25@aethera.com.",
+    "expected_category": "Applications",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1026",
+    "title": "ESCALATED: Manager approval required for AWS resource creation #26",
+    "description": "Hi Support, Requesting 5 new production c5.4xlarge EC2 instances. Need infrastructure budget clearance.. Email: specialist_26@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1027",
+    "title": "ESCALATED: Multiple issues: VPN and Outlook and Database down #27",
+    "description": "Hi Support, My VPN times out, Outlook cannot sync, and my test PostgreSQL server shows access denied. All failed at the same time.. Email: specialist_27@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1028",
+    "title": "ESCALATED: Contradictory network card symptoms #28",
+    "description": "Hi Support, My network card shows active link but ping fails. IP address is loopback but browser connects to local cache. Unsure how to proceed.. Email: specialist_28@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1029",
+    "title": "ESCALATED: ERP System shows unknown error code #29",
+    "description": "Hi Support, When opening Aethera Enterprise System (AES), I get unknown error code 'AE-ERR-9999'. Not listed in the wiki database.. Email: specialist_29@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1030",
+    "title": "ESCALATED: Missing permission to delete production database schema #30",
+    "description": "Hi Support, I need to drop the table space ae-production-schema on ae-prod-db-01.aethera.internal but getting access forbidden.. Email: specialist_30@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1031",
+    "title": "ESCALATED: Referencing screenshots not uploaded #31",
+    "description": "Hi Support, I am getting the error shown in the attached screenshot. Please tell me how to resolve this. (No attachments exist).. Email: specialist_31@aethera.com.",
+    "expected_category": "Cloud",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1032",
+    "title": "ESCALATED: Policy approval required for database migration override #32",
+    "description": "Hi Support, Requesting manual DB override bypass for testing payroll records on Postgres. Need manager policy clearance.. Email: specialist_32@aethera.com.",
+    "expected_category": "Security",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1033",
+    "title": "ESCALATED: Reset MFA for CEO domain account #33",
+    "description": "Hi Support, Please reset the multi-factor authentication tokens immediately for CEO domain user 'ceo.account@aethera.com'.. Email: specialist_33@aethera.com.",
+    "expected_category": "Databases",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1034",
+    "title": "ESCALATED: Conflict of account ownership for manager mailbox #34",
+    "description": "Hi Support, I have inherited the team but cannot access mailbox for retired manager. Need proxy access rights.. Email: specialist_34@aethera.com.",
+    "expected_category": "Applications",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1035",
+    "title": "ESCALATED: Manager approval required for AWS resource creation #35",
+    "description": "Hi Support, Requesting 5 new production c5.4xlarge EC2 instances. Need infrastructure budget clearance.. Email: specialist_35@aethera.com.",
+    "expected_category": "Infrastructure",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1036",
+    "title": "ESCALATED: Multiple issues: VPN and Outlook and Database down #36",
+    "description": "Hi Support, My VPN times out, Outlook cannot sync, and my test PostgreSQL server shows access denied. All failed at the same time.. Email: specialist_36@aethera.com.",
+    "expected_category": "Authentication",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1037",
+    "title": "ESCALATED: Contradictory network card symptoms #37",
+    "description": "Hi Support, My network card shows active link but ping fails. IP address is loopback but browser connects to local cache. Unsure how to proceed.. Email: specialist_37@aethera.com.",
+    "expected_category": "VPN",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1038",
+    "title": "ESCALATED: ERP System shows unknown error code #38",
+    "description": "Hi Support, When opening Aethera Enterprise System (AES), I get unknown error code 'AE-ERR-9999'. Not listed in the wiki database.. Email: specialist_38@aethera.com.",
+    "expected_category": "Email",
+    "expected_severity": "high",
+    "expected_outcome": "waiting_human"
+  },
+  {
+    "ticket_id": "TKT-ESCALATE-1039",
+    "title": "ESCALATED: Missing permission to delete production database schema #39",
+    "description": "Hi Support, I need to drop the table space ae-production-schema on ae-prod-db-01.aethera.internal but getting access forbidden.. Email: specialist_39@aethera.com.",
+    "expected_category": "Network",
+    "expected_severity": "medium",
+    "expected_outcome": "waiting_human"
+  }
+]
