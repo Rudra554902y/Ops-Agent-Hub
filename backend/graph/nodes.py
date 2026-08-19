@@ -1,17 +1,17 @@
 import logging
 import json
+import re
 from datetime import datetime, UTC
-from google import genai
-from google.genai import types
-from typing import Literal
+from typing import Literal, Optional
 from pydantic import BaseModel, Field
+from openai import OpenAI
 from backend.config.settings import settings
 from backend.state.ticket_state import TicketState
 from backend.config.constants import (
     NODE_TRIAGE, NODE_KNOWLEDGE, NODE_ACTION, NODE_VALIDATION
 )
 
-logger = logging.getLogger("TriageAgent")
+logger = logging.getLogger("WorkflowNodes")
 
 from agents.prompts import (
     TRIAGE_PROMPT_TEMPLATE,
@@ -19,6 +19,64 @@ from agents.prompts import (
     ACTION_PROMPT_TEMPLATE,
     VALIDATION_PROMPT_TEMPLATE
 )
+
+def get_llm_client() -> OpenAI:
+    api_key = settings.active_llm_api_key
+    if not api_key or api_key.startswith("your_"):
+        raise ValueError("GROQ_API_KEY (or GROK_API_KEY) is not configured in .env file.")
+    return OpenAI(api_key=api_key, base_url=settings.active_llm_base_url)
+
+def clean_json_response(text: str) -> dict:
+    """Extract and parse JSON from response text even if surrounded by markdown code blocks or conversational text."""
+    if not text:
+        return {}
+    cleaned = text.strip()
+    if not cleaned:
+        return {}
+
+    # 1. Try direct parse first
+    try:
+        return json.loads(cleaned, strict=False)
+    except Exception:
+        pass
+
+    # 2. Extract content from markdown code block if present
+    code_block_match = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", cleaned, re.DOTALL)
+    if code_block_match:
+        try:
+            return json.loads(code_block_match.group(1), strict=False)
+        except Exception:
+            pass
+
+    # 3. Extract outermost JSON object { ... }
+    start_idx = cleaned.find("{")
+    end_idx = cleaned.rfind("}")
+    if start_idx != -1 and end_idx != -1 and end_idx > start_idx:
+        candidate = cleaned[start_idx:end_idx+1]
+        try:
+            return json.loads(candidate, strict=False)
+        except Exception:
+            # Try cleaning trailing commas
+            cleaned_candidate = re.sub(r",\s*([\}\]])", r"\1", candidate)
+            try:
+                return json.loads(cleaned_candidate, strict=False)
+            except Exception:
+                pass
+
+    # 4. Final attempt with regex
+    match = re.search(r"(\{.*\})", cleaned, re.DOTALL)
+    if match:
+        try:
+            return json.loads(match.group(1).strip(), strict=False)
+        except Exception:
+            pass
+
+    try:
+        return json.loads(cleaned, strict=False)
+    except Exception:
+        logger.warning(f"Could not parse JSON from response text: {text[:200]}")
+        return {}
+
 
 class TriageOutput(BaseModel):
     category: str = Field(description="The category of the support request (e.g. VPN, Authentication, Access, Hardware, Network, Software, Database)")
@@ -31,32 +89,33 @@ def triage_agent_node(state: TicketState) -> dict:
     start_time = datetime.now(UTC)
     
     try:
-        if not settings.gemini_api_key:
-            raise ValueError("GEMINI_API_KEY is not configured.")
-            
-        client = genai.Client(api_key=settings.gemini_api_key)
-        prompt = TRIAGE_PROMPT_TEMPLATE.format(raw_text=state.raw_text)
-        
-        response = client.models.generate_content(
-            model=settings.gemini_model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=TriageOutput,
-                temperature=0.0
-            )
+        client = get_llm_client()
+        prompt = (
+            f"{TRIAGE_PROMPT_TEMPLATE.format(raw_text=state.raw_text)}\n\n"
+            f"Expected JSON format:\n"
+            f'{{"category": "string", "severity": "low|medium|high", "confidence": float}}'
         )
         
-        data = json.loads(response.text)
+        response = client.chat.completions.create(
+            model=settings.active_llm_model,
+            messages=[
+                {"role": "system", "content": "You are an IT Ops Triage Agent. Always respond with a valid JSON object matching the requested schema."},
+                {"role": "user", "content": prompt}
+            ],
+            response_format={"type": "json_object"},
+            temperature=0.0
+        )
+        
+        res_text = response.choices[0].message.content or "{}"
+        data = clean_json_response(res_text)
         category = data.get("category", "General")
         severity = data.get("severity", "medium")
         confidence = float(data.get("confidence", 0.0))
         run_status = "SUCCESS"
-        message = f"Triage complete via Gemini: Category={category}, Severity={severity}, Confidence={confidence}"
+        message = f"Triage complete via {settings.active_llm_model}: Category={category}, Severity={severity}, Confidence={confidence}"
         
     except Exception as e:
         logger.error(f"Triage agent execution failed: {e}")
-        # Fallback values
         category = "General"
         severity = "medium"
         confidence = 0.0
@@ -90,40 +149,37 @@ def knowledge_agent_node(state: TicketState) -> dict:
         return {}
     start_time = datetime.now(UTC)
     
-    # Formulate search query using Gemini
+    # Formulate search query using LLM
     try:
-        if not settings.gemini_api_key:
-            raise ValueError("GEMINI_API_KEY is not configured.")
-            
-        client = genai.Client(api_key=settings.gemini_api_key)
-        prompt = KNOWLEDGE_QUERY_PROMPT_TEMPLATE.format(
-            title=state.title,
-            category=state.category or "General",
-            raw_text=state.raw_text
+        client = get_llm_client()
+        prompt = (
+            f"{KNOWLEDGE_QUERY_PROMPT_TEMPLATE.format(title=state.title, category=state.category or 'General', raw_text=state.raw_text)}\n\n"
+            f"Expected JSON format:\n"
+            f'{{"query": "string"}}'
         )
         
-        response = client.models.generate_content(
-            model=settings.gemini_model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=KnowledgeQueryOutput,
-                temperature=0.0
-            )
+        response = client.chat.completions.create(
+            model=settings.active_llm_model,
+            messages=[
+                {"role": "system", "content": "You are a Knowledge Search Formulation Agent. Always respond with a valid JSON object matching the requested schema."},
+                {"role": "user", "content": prompt}
+            ],
+            response_format={"type": "json_object"},
+            temperature=0.0
         )
         
-        data = json.loads(response.text)
+        res_text = response.choices[0].message.content or "{}"
+        data = clean_json_response(res_text)
         search_query = data.get("query", state.title)
         query_status = "SUCCESS"
         query_message = f"Query formulated: '{search_query}'"
     except Exception as e:
         logger.error(f"Knowledge Agent query formulation failed: {e}")
-        # Fallback to ticket title
         search_query = state.title or state.raw_text[:100]
         query_status = "FAILED"
         query_message = f"Query formulation failed: {e}. Fallback: '{search_query}'"
 
-    # Call the Knowledge Service through the project's MCP search tool
+    # Call the Knowledge Service through MCP tool
     retrieved_docs = []
     retrieval_score = 0.0
     run_status = "SUCCESS"
@@ -133,9 +189,7 @@ def knowledge_agent_node(state: TicketState) -> dict:
         documents = search_knowledge_tool(query=search_query)
         
         if documents:
-            # Extract document content strings
             retrieved_docs = [doc.get("content", "") for doc in documents if doc.get("content")]
-            # Compute retrieval score (maximum similarity score of retrieved documents)
             scores = [float(doc.get("score", 0.0)) for doc in documents if "score" in doc]
             if scores:
                 retrieval_score = max(scores)
@@ -143,7 +197,7 @@ def knowledge_agent_node(state: TicketState) -> dict:
             message = f"{len(retrieved_docs)} documents retrieved through MCP. Max score: {retrieval_score:.2f}."
         else:
             message = "No matching documents found in knowledge base."
-            run_status = "SUCCESS" # Empty results is a valid run
+            run_status = "SUCCESS"
             
     except Exception as e:
         logger.error(f"MCP tool invocation failed inside Knowledge Agent: {e}")
@@ -175,42 +229,38 @@ def action_agent_node(state: TicketState) -> dict:
         return {}
     start_time = datetime.now(UTC)
     
-    # Format retrieved documents list to string
     if state.retrieved_documents:
         docs_text = "\n---\n".join([f"Document [{idx+1}]:\n{doc}" for idx, doc in enumerate(state.retrieved_documents)])
     else:
         docs_text = "[No documents retrieved]"
 
     try:
-        if not settings.gemini_api_key:
-            raise ValueError("GEMINI_API_KEY is not configured.")
-            
-        client = genai.Client(api_key=settings.gemini_api_key)
-        prompt = ACTION_PROMPT_TEMPLATE.format(
-            title=state.title,
-            category=state.category or "General",
-            raw_text=state.raw_text,
-            retrieved_documents_text=docs_text
+        client = get_llm_client()
+        prompt = (
+            f"{ACTION_PROMPT_TEMPLATE.format(title=state.title, category=state.category or 'General', raw_text=state.raw_text, retrieved_documents_text=docs_text)}\n\n"
+            f"Expected JSON format:\n"
+            f'{{"draft_response": "string", "resolution_confidence": float}}'
         )
         
-        response = client.models.generate_content(
-            model=settings.gemini_model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=ActionOutput,
-                temperature=0.0
-            )
+        response = client.chat.completions.create(
+            model=settings.active_llm_model,
+            messages=[
+                {"role": "system", "content": "You are an IT Support Action Agent. Always respond with a valid JSON object matching the requested schema."},
+                {"role": "user", "content": prompt}
+            ],
+            response_format={"type": "json_object"},
+            temperature=0.0
         )
         
-        data = json.loads(response.text)
+        res_text = response.choices[0].message.content or "{}"
+        data = clean_json_response(res_text)
         draft_response = data.get("draft_response", "")
         resolution_confidence = float(data.get("resolution_confidence", 0.0))
         run_status = "SUCCESS"
         message = f"Draft response generated. Confidence: {resolution_confidence:.2f}"
     except Exception as e:
         logger.error(f"Action Agent execution failed: {e}")
-        draft_response = "Error: Failed to generate draft response using Gemini."
+        draft_response = f"Error: Failed to generate draft response using {settings.active_llm_model} API: {e}"
         resolution_confidence = 0.0
         run_status = "FAILED"
         message = f"Action failed: {e}"
@@ -241,28 +291,25 @@ def validation_agent_node(state: TicketState) -> dict:
     start_time = datetime.now(UTC)
     
     try:
-        if not settings.gemini_api_key:
-            raise ValueError("GEMINI_API_KEY is not configured.")
-            
-        client = genai.Client(api_key=settings.gemini_api_key)
-        prompt = VALIDATION_PROMPT_TEMPLATE.format(
-            retrival_score=state.retrieval_score or 0.0, # Wait! Blueprint spelling is retrieved_documents but here we formatted with retrival_score. Let's make sure template keys match!
-            retrieval_score=state.retrieval_score or 0.0,
-            resolution_confidence=state.resolution_confidence or 0.0,
-            draft_response=state.draft_response or ""
+        client = get_llm_client()
+        prompt = (
+            f"{VALIDATION_PROMPT_TEMPLATE.format(retrieval_score=state.retrieval_score or 0.0, resolution_confidence=state.resolution_confidence or 0.0, draft_response=state.draft_response or '')}\n\n"
+            f"Expected JSON format:\n"
+            f'{{"decision": "Resolve" | "Escalate", "reason": "string"}}'
         )
         
-        response = client.models.generate_content(
-            model=settings.gemini_model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=ValidationOutput,
-                temperature=0.0
-            )
+        response = client.chat.completions.create(
+            model=settings.active_llm_model,
+            messages=[
+                {"role": "system", "content": "You are an IT Quality Validation Agent. Always respond with a valid JSON object matching the requested schema."},
+                {"role": "user", "content": prompt}
+            ],
+            response_format={"type": "json_object"},
+            temperature=0.0
         )
         
-        data = json.loads(response.text)
+        res_text = response.choices[0].message.content or "{}"
+        data = clean_json_response(res_text)
         decision = data.get("decision", "Escalate")
         reason = data.get("reason", "Fallback escalation due to validation error")
         run_status = "SUCCESS"

@@ -43,7 +43,7 @@ def create_ticket(ticket: TicketState) -> None:
 
     with get_db_connection() as conn:
         conn.execute(
-            "INSERT INTO tickets (ticket_id, thread_id, status, state_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)",
+            "INSERT OR REPLACE INTO tickets (ticket_id, thread_id, status, state_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)",
             (ticket.ticket_id, ticket.thread_id, ticket.status, state_json, created_str, updated_str)
         )
         conn.commit()

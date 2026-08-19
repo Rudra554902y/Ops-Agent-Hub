@@ -27,7 +27,10 @@ def track_ticket(token: str):
         
     ticket = database.get_ticket_by_token(token)
     if not ticket:
-        logger.info("Tracking lookup failed for provided access token")
+        # Fallback to checking by ticket_id directly
+        ticket = database.get_ticket(token)
+    if not ticket:
+        logger.info(f"Tracking lookup failed for query: {token}")
         raise HTTPException(status_code=404, detail="Ticket not found")
         
     # Build tracking response based on resolved state

@@ -1,5 +1,6 @@
 import os
 import uuid
+import base64
 import tempfile
 import logging
 import mimetypes
@@ -10,60 +11,46 @@ from pptx import Presentation
 from typing import List, Dict, Any, Optional
 from datetime import datetime
 import chromadb
-
-from google import genai
-from google.genai import types
+import chromadb.utils.embedding_functions as ef
+from openai import OpenAI
 from backend.config.settings import settings
 
 logger = logging.getLogger("KnowledgeService")
 
 # ==========================================
-# 1. Embedding Service (Gemini text-embedding-004)
+# 1. Local ONNX Embedding Service (all-MiniLM-L6-v2)
 # ==========================================
 class EmbeddingService:
     def __init__(self) -> None:
-        logger.info("Initializing Gemini Embedding Service using text-embedding-004")
-        self._client = None
+        self._fn = None
 
     @property
-    def client(self) -> genai.Client:
-        if self._client is None:
-            self._client = genai.Client(api_key=settings.gemini_api_key)
-        return self._client
+    def fn(self):
+        if self._fn is None:
+            logger.info("Initializing Local ONNX Embedding Service (all-MiniLM-L6-v2)")
+            self._fn = ef.DefaultEmbeddingFunction()
+        return self._fn
 
     def embed_query(self, text: str) -> List[float]:
-        if not settings.gemini_api_key:
-            logger.warning("GEMINI_API_KEY not configured. Returning dummy query embedding.")
-            return [0.0] * 768
         try:
-            response = self.client.models.embed_content(
-                model="text-embedding-004",
-                contents=text
-            )
-            return response.embeddings[0].values
+            embs = self.fn([text])
+            return embs[0]
         except Exception as e:
-            logger.warning(f"Gemini API embed_content failed: {e}. Returning dummy query embedding.")
-            return [0.0] * 768
+            logger.warning(f"Embedding failed: {e}. Returning dummy query embedding.")
+            return [0.0] * 384
 
     def embed_queries(self, texts: List[str]) -> List[List[float]]:
-        if not settings.gemini_api_key:
-            logger.warning("GEMINI_API_KEY not configured. Returning dummy queries embeddings.")
-            return [[0.0] * 768 for _ in texts]
         try:
-            response = self.client.models.embed_content(
-                model="text-embedding-004",
-                contents=texts
-            )
-            return [emb.values for emb in response.embeddings]
+            return self.fn(texts)
         except Exception as e:
-            logger.warning(f"Gemini API batch embed_content failed: {e}. Returning dummy queries embeddings.")
-            return [[0.0] * 768 for _ in texts]
+            logger.warning(f"Batch embedding failed: {e}. Returning dummy queries embeddings.")
+            return [[0.0] * 384 for _ in texts]
 
 embedding_service = EmbeddingService()
 
 
 # ==========================================
-# 2. Document Loader & Parser (Gemini OCR/Vision integration)
+# 2. Document Loader & Parser (Grok Vision OCR integration)
 # ==========================================
 class DocumentLoader:
     def load_document(self, file_path: str, filename: str) -> List[Dict[str, Any]]:
@@ -83,39 +70,51 @@ class DocumentLoader:
         else:
             return self._load_text(file_path, filename)
 
-    def _get_gemini_client(self) -> Optional[genai.Client]:
-        if not settings.gemini_api_key:
-            logger.warning("GEMINI_API_KEY not configured. Skipping Gemini OCR/Vision description.")
+    def _get_llm_client(self) -> Optional[OpenAI]:
+        api_key = settings.active_llm_api_key
+        if not api_key or api_key.startswith("your_"):
+            logger.warning("LLM API key not configured. Skipping Vision/OCR description.")
             return None
-        return genai.Client(api_key=settings.gemini_api_key)
+        return OpenAI(api_key=api_key, base_url=settings.active_llm_base_url)
+
+    def _get_vision_model(self) -> str:
+        if settings.groq_api_key:
+            return settings.groq_vision_model
+        return "grok-2-vision-1212"
 
     def _load_pdf(self, file_path: str, filename: str) -> List[Dict[str, Any]]:
         documents = []
         doc = fitz.open(file_path)
-        gemini_client = self._get_gemini_client()
+        llm_client = self._get_llm_client()
 
         for page_idx in range(len(doc)):
             page = doc[page_idx]
             page_num = page_idx + 1
             text = page.get_text()
 
-            # If page text content is very sparse, treat as scanned and run Gemini Vision OCR
-            if len(text.strip()) < 100 and gemini_client:
-                logger.info(f"Page {page_num} of {filename} appears scanned. Running Gemini OCR.")
+            # If page text content is very sparse, treat as scanned and run Vision OCR
+            if len(text.strip()) < 100 and llm_client:
+                logger.info(f"Page {page_num} of {filename} appears scanned. Running Vision OCR.")
                 try:
                     pix = page.get_pixmap(dpi=150)
                     img_bytes = pix.tobytes("png")
+                    b64_img = base64.b64encode(img_bytes).decode("utf-8")
+                    vision_model = self._get_vision_model()
                     
-                    response = gemini_client.models.generate_content(
-                        model=settings.gemini_model,
-                        contents=[
-                            types.Part.from_bytes(data=img_bytes, mime_type="image/png"),
-                            "Perform OCR on this scanned document page. Extract and transcribe all text verbatim. "
-                            "If there are charts or diagrams, describe them in detail. Do not add conversational intro/outro."
+                    response = llm_client.chat.completions.create(
+                        model=vision_model,
+                        messages=[
+                            {
+                                "role": "user",
+                                "content": [
+                                    {"type": "text", "text": "Perform OCR on this scanned document page. Extract and transcribe all text verbatim. If there are charts or diagrams, describe them in detail. Do not add conversational intro/outro."},
+                                    {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64_img}"}}
+                                ]
+                            }
                         ]
                     )
-                    ocr_text = response.text or ""
-                    combined_content = f"Page {page_num} (Gemini OCR Extracted):\n{ocr_text}"
+                    ocr_text = response.choices[0].message.content or ""
+                    combined_content = f"Page {page_num} (OCR Extracted):\n{ocr_text}"
                     documents.append({
                         "content": combined_content,
                         "metadata": {
@@ -125,8 +124,7 @@ class DocumentLoader:
                         }
                     })
                 except Exception as e:
-                    logger.error(f"Gemini OCR failed for page {page_num} of {filename}: {e}")
-                    # Fallback to whatever text PyMuPDF found
+                    logger.error(f"Vision OCR failed for page {page_num} of {filename}: {e}")
                     documents.append({
                         "content": text,
                         "metadata": {
@@ -136,7 +134,6 @@ class DocumentLoader:
                         }
                     })
             else:
-                # Digital text page
                 documents.append({
                     "content": text,
                     "metadata": {
@@ -149,14 +146,14 @@ class DocumentLoader:
         return documents
 
     def _load_image(self, file_path: str, filename: str) -> List[Dict[str, Any]]:
-        gemini_client = self._get_gemini_client()
-        if not gemini_client:
+        llm_client = self._get_llm_client()
+        if not llm_client:
             return [{
-                "content": f"[Image document {filename} - Gemini description unavailable: API key missing]",
+                "content": f"[Image document {filename} - Vision description unavailable: API key missing]",
                 "metadata": {"filename": filename, "page_number": 1, "chunk_type": "image"}
             }]
 
-        logger.info(f"Describing image {filename} with Gemini Vision.")
+        logger.info(f"Describing image {filename} with Vision model.")
         mime_type, _ = mimetypes.guess_type(file_path)
         if not mime_type:
             mime_type = "image/png"
@@ -164,22 +161,28 @@ class DocumentLoader:
         try:
             with open(file_path, "rb") as f:
                 img_bytes = f.read()
+            b64_img = base64.b64encode(img_bytes).decode("utf-8")
+            vision_model = self._get_vision_model()
 
-            response = gemini_client.models.generate_content(
-                model=settings.gemini_model,
-                contents=[
-                    types.Part.from_bytes(data=img_bytes, mime_type=mime_type),
-                    "Describe this image in detail. Extract any readable text verbatim. "
-                    "Detail any diagrams, tables, charts, or structural information. Do not add conversational intro/outro."
+            response = llm_client.chat.completions.create(
+                model=vision_model,
+                messages=[
+                    {
+                        "role": "user",
+                        "content": [
+                            {"type": "text", "text": "Describe this image in detail. Extract any readable text verbatim. Detail any diagrams, tables, charts, or structural information. Do not add conversational intro/outro."},
+                            {"type": "image_url", "image_url": {"url": f"data:{mime_type};base64,{b64_img}"}}
+                        ]
+                    }
                 ]
             )
-            desc_text = response.text or ""
+            desc_text = response.choices[0].message.content or ""
             return [{
-                "content": f"Image File: {filename}\nGemini Analysis:\n{desc_text}",
+                "content": f"Image File: {filename}\nVision Analysis:\n{desc_text}",
                 "metadata": {"filename": filename, "page_number": 1, "chunk_type": "image_description"}
             }]
         except Exception as e:
-            logger.error(f"Gemini Image description failed for {filename}: {e}")
+            logger.error(f"Vision Image description failed for {filename}: {e}")
             return [{
                 "content": f"[Image file {filename} parsing failed: {e}]",
                 "metadata": {"filename": filename, "page_number": 1, "chunk_type": "image_failed"}
@@ -242,7 +245,7 @@ document_loader = DocumentLoader()
 
 
 # ==========================================
-# 3. Recursive Character Splitter (Refactored to langchain-text-splitters)
+# 3. Recursive Character Splitter
 # ==========================================
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
@@ -258,9 +261,24 @@ splitter = RecursiveCharacterTextSplitter(
 # ==========================================
 class KnowledgeService:
     def __init__(self) -> None:
-        logger.info(f"Initializing ChromaDB persistent store at: {settings.chroma_persist_dir}")
-        self.client = chromadb.PersistentClient(path=settings.chroma_persist_dir)
-        self.collection = self.client.get_or_create_collection(name=settings.collection_name)
+        self._client = None
+        self._collection = None
+
+    @property
+    def client(self) -> chromadb.PersistentClient:
+        if self._client is None:
+            logger.info(f"Initializing ChromaDB persistent store at: {settings.chroma_persist_dir}")
+            self._client = chromadb.PersistentClient(path=settings.chroma_persist_dir)
+        return self._client
+
+    @property
+    def collection(self):
+        if self._collection is None:
+            self._collection = self.client.get_or_create_collection(
+                name=settings.collection_name,
+                embedding_function=embedding_service.fn
+            )
+        return self._collection
 
     def upload_document(
         self,
@@ -273,17 +291,14 @@ class KnowledgeService:
         document_id = f"DOC-{uuid.uuid4().hex[:8].upper()}"
         logger.info(f"Uploading new document: {filename} -> ID: {document_id}")
 
-        # Write content to a temp file to parse it
         suffix = os.path.splitext(filename)[1]
         with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as temp_file:
             temp_file.write(file_content)
             temp_path = temp_file.name
 
         try:
-            # Parse document pages
             pages = document_loader.load_document(temp_path, filename)
 
-            # Split pages into chunks
             chunks_to_add = []
             metadatas_to_add = []
             ids_to_add = []
@@ -299,7 +314,6 @@ class KnowledgeService:
                     if sc.strip():
                         chunks_to_add.append(sc)
                         ids_to_add.append(f"chunk_{document_id}_{chunk_idx}")
-                        # Store ALL metadata directly inside ChromaDB chunk metadata
                         metadatas_to_add.append({
                             "document_id": document_id,
                             "title": filename,
@@ -316,14 +330,11 @@ class KnowledgeService:
                         chunk_idx += 1
 
             if chunks_to_add:
-                # Add total chunk count to each metadata entry
                 for meta in metadatas_to_add:
                     meta["chunk_count"] = len(chunks_to_add)
 
-                # Generate embeddings
                 embeddings = embedding_service.embed_queries(chunks_to_add)
                 
-                # Write directly to ChromaDB
                 self.collection.add(
                     ids=ids_to_add,
                     embeddings=embeddings,
@@ -335,7 +346,6 @@ class KnowledgeService:
                 logger.warning(f"No text extracted from document: {filename}")
 
         finally:
-            # Clean up temp file
             if os.path.exists(temp_path):
                 os.remove(temp_path)
 
@@ -359,7 +369,6 @@ class KnowledgeService:
             distances = results["distances"][0] if "distances" in results else [0.0] * len(docs)
 
             for idx in range(len(docs)):
-                # Convert distance to similarity score: similarity = 1 / (1 + distance) or simple 1 - distance
                 distance = distances[idx]
                 score = max(0.0, min(1.0, 1.0 - (distance / 2.0)))
                 max_score = max(max_score, score)
@@ -374,7 +383,6 @@ class KnowledgeService:
                     "page": meta.get("page", 1)
                 })
 
-        # Return in exactly the format expected by section 6.3 of blueprint
         return {
             "documents": formatted_docs,
             "retrieval_score": round(max_score, 2)
@@ -425,7 +433,6 @@ class KnowledgeService:
     def get_document(self, document_id: str) -> Optional[Dict[str, Any]]:
         logger.info(f"Retrieving details for document {document_id}")
         
-        # ChromaDB query where document_id matches
         results = self.collection.get(
             where={"document_id": document_id}
         )
@@ -434,7 +441,6 @@ class KnowledgeService:
             logger.warning(f"Document {document_id} not found in ChromaDB")
             return None
 
-        # Build chunks list and extract metadata
         metadatas = results["metadatas"]
         docs = results["documents"]
         ids = results["ids"]
@@ -442,7 +448,6 @@ class KnowledgeService:
         first_meta = metadatas[0]
         chunks = []
         
-        # Sort by chunk_id numerically to display them in sequence
         sorted_indices = sorted(
             range(len(ids)), 
             key=lambda idx: int(metadatas[idx].get("chunk_id", "CH-1").replace("CH-", ""))
@@ -456,7 +461,6 @@ class KnowledgeService:
                 "content": docs[idx]
             })
 
-        # Match section 6.9 response schema
         return {
             "document_id": document_id,
             "title": first_meta.get("title", ""),
@@ -471,7 +475,6 @@ class KnowledgeService:
     def list_documents(self) -> List[Dict[str, Any]]:
         logger.info("Listing all indexed documents")
         
-        # Fetch everything in the collection
         results = self.collection.get()
         if not results or not results["ids"]:
             return []
@@ -497,7 +500,6 @@ class KnowledgeService:
     def delete_document(self, document_id: str) -> Dict[str, Any]:
         logger.info(f"Deleting document {document_id} and all its chunks")
         
-        # First verify it exists and get chunk count
         results = self.collection.get(
             where={"document_id": document_id}
         )
@@ -510,12 +512,10 @@ class KnowledgeService:
 
         deleted_chunks = len(results["ids"])
         
-        # Delete from ChromaDB
         self.collection.delete(
             where={"document_id": document_id}
         )
         
-        # Match section 6.11 response schema
         return {
             "status": "success",
             "deleted_document": document_id,

@@ -2,7 +2,7 @@ import logging
 import os
 from typing import Dict, Any, Optional
 from datetime import datetime, UTC
-from google import genai
+from openai import OpenAI
 from backend.config.settings import settings
 from knowledge_service import knowledge_service
 
@@ -34,9 +34,12 @@ class KnowledgeUpdateAgent:
         self._client = None
 
     @property
-    def client(self) -> genai.Client:
+    def client(self) -> OpenAI:
         if self._client is None:
-            self._client = genai.Client(api_key=settings.gemini_api_key)
+            api_key = settings.active_llm_api_key
+            if not api_key or api_key.startswith("your_"):
+                raise ValueError("GROQ_API_KEY (or GROK_API_KEY) is not configured in .env file.")
+            self._client = OpenAI(api_key=api_key, base_url=settings.active_llm_base_url)
         return self._client
 
     def run(
@@ -57,26 +60,31 @@ class KnowledgeUpdateAgent:
         """
         logger.info(f"Running Knowledge Update Agent for Ticket {ticket_id} (Category: {category})")
         
-        # 1. Formulate clean resolution steps via Gemini
+        # 1. Formulate clean resolution steps via LLM
         extracted_solution = human_response
-        if settings.gemini_api_key:
+        api_key = settings.active_llm_api_key
+        if api_key and not api_key.startswith("your_"):
             try:
                 prompt = KNOWLEDGE_UPDATE_PROMPT_TEMPLATE.format(
                     human_resolution=human_response,
                     ticket_id=ticket_id,
                     category=category
                 )
-                response = self.client.models.generate_content(
-                    model=settings.gemini_model,
-                    contents=prompt
+                response = self.client.chat.completions.create(
+                    model=settings.active_llm_model,
+                    messages=[
+                        {"role": "user", "content": prompt}
+                    ],
+                    temperature=0.0
                 )
-                if response.text and response.text.strip():
-                    extracted_solution = response.text.strip()
-                    logger.info("Successfully extracted clean resolution steps using Gemini")
+                res_text = response.choices[0].message.content or ""
+                if res_text.strip():
+                    extracted_solution = res_text.strip()
+                    logger.info(f"Successfully extracted clean resolution steps using {settings.active_llm_model}")
             except Exception as e:
-                logger.error(f"Failed to extract resolution steps via Gemini: {e}. Falling back to raw response.")
+                logger.error(f"Failed to extract resolution steps via {settings.active_llm_model}: {e}. Falling back to raw response.")
         else:
-            logger.warning("GEMINI_API_KEY not configured. Saving raw response text.")
+            logger.warning("LLM API key not configured. Saving raw response text.")
 
         # 2. Insert verified solution into ChromaDB
         metadata = {

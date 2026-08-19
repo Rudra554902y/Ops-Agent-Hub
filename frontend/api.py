@@ -49,7 +49,8 @@ class APIClient:
         Fetch details for human review of a specific ticket.
         Endpoint: GET /tickets/{ticket_id}/review
         """
-        url = f"{BACKEND_BASE_URL.rstrip('/')}/tickets/{ticket_id}/review"
+        clean_id = ticket_id.strip() if ticket_id else ""
+        url = f"{BACKEND_BASE_URL.rstrip('/')}/tickets/{clean_id}/review"
         response = requests.get(url, timeout=10)
         response.raise_for_status()
         return response.json()
@@ -60,7 +61,8 @@ class APIClient:
         Fetch details of a specific ticket.
         Endpoint: GET /tickets/{ticket_id}
         """
-        url = f"{BACKEND_BASE_URL.rstrip('/')}/tickets/{ticket_id}"
+        clean_id = ticket_id.strip() if ticket_id else ""
+        url = f"{BACKEND_BASE_URL.rstrip('/')}/tickets/{clean_id}"
         response = requests.get(url, timeout=10)
         response.raise_for_status()
         return response.json()

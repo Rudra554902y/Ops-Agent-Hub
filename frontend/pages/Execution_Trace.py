@@ -29,6 +29,8 @@ st.markdown('<p class="trace-desc">Audit tool to inspect agent node actions and 
 st.write("---")
 
 ticket_id = st.text_input("Enter Ticket ID:", placeholder="e.g. TKT-RESOLVE-1000")
+if ticket_id:
+    ticket_id = ticket_id.strip()
 
 if ticket_id:
     with st.spinner("Fetching execution trace history..."):

@@ -52,6 +52,7 @@ def create_ticket(request: CreateTicketRequest, background_tasks: BackgroundTask
     # Save ticket in SQLite database
     database.create_ticket(ticket)
     
+    background_tasks.add_task(run_graph_workflow, ticket_id)
     background_tasks.add_task(
         send_acknowledgement_email,
         ticket_id=ticket.ticket_id,
@@ -59,14 +60,13 @@ def create_ticket(request: CreateTicketRequest, background_tasks: BackgroundTask
         user_email=ticket.user_email,
         access_token=ticket.access_token
     )
-        
-    background_tasks.add_task(run_graph_workflow, ticket_id)
     
-    # Match Section 6.1 Response
+    # Return ticket details and access token
     return {
         "ticket_id": ticket_id,
         "thread_id": thread_id,
-        "status": STATUS_PROCESSING
+        "status": STATUS_PROCESSING,
+        "access_token": ticket.access_token
     }
 
 def run_graph_workflow(tid: str):
@@ -77,10 +77,15 @@ def run_graph_workflow(tid: str):
         
     logger.info(f"Triggering workflow execution for ticket: {tid}")
     try:
-        workflow.invoke(
+        final_state = workflow.invoke(
             ticket.model_dump(),
             config={"configurable": {"thread_id": ticket.thread_id}}
         )
+        if isinstance(final_state, dict):
+            final_ticket = TicketState(**final_state)
+            database.update_ticket(final_ticket)
+        elif isinstance(final_state, TicketState):
+            database.update_ticket(final_state)
         logger.info(f"Workflow execution completed for ticket: {tid}")
     except Exception as e:
         logger.error(f"Workflow engine failed for ticket {tid}: {e}")
@@ -109,7 +114,8 @@ def list_escalated_tickets():
 
 @router.get("/{ticket_id}")
 def get_ticket(ticket_id: str):
-    ticket = database.get_ticket(ticket_id)
+    clean_id = ticket_id.strip() if ticket_id else ""
+    ticket = database.get_ticket(clean_id)
     if not ticket:
         raise HTTPException(status_code=404, detail="Ticket not found")
     

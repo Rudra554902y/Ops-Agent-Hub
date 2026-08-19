@@ -32,7 +32,7 @@ with st.form("ticket_form", clear_on_submit=True):
     description = st.text_area("Description", placeholder="Please provide details about the issue...", height=150)
     email = st.text_input("User Email", placeholder="your.name@company.com", help="We will send tracking updates here")
     
-    submitted = st.form_submit_state = st.form_submit_button("Submit Request", type="primary")
+    submitted = st.form_submit_button("Submit Request", type="primary")
 
 if "submitted_tickets" not in st.session_state:
     st.session_state.submitted_tickets = set()
@@ -52,7 +52,11 @@ if submitted:
                     res = APIClient.create_ticket(title, description, email)
                     st.session_state.submitted_tickets.add(submission_key)
                     st.success("🎉 Support Ticket Submitted Successfully!")
-                    st.markdown(f"**Ticket ID:** `{res['ticket_id']}`")
-                    st.info("ℹ️ An acknowledgement email containing your secure tracking link has been sent to your email address.")
+                    st.markdown(f"**Ticket ID:** `{res.get('ticket_id')}`")
+                    if res.get("access_token"):
+                        st.markdown(f"**Access Token:** `{res.get('access_token')}`")
+                    st.info("ℹ️ An acknowledgement email containing your access token and secure tracking link has also been sent to your email address.")
+                    if res.get("access_token"):
+                        st.page_link(f"pages/Ticket_Tracking.py", label="👉 Go to Ticket Tracking", icon="🔍", use_container_width=True)
                 except Exception as e:
                     st.error(f"❌ Failed to submit ticket: {e}")

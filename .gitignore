@@ -1,10 +1,47 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables & secrets
 .env
+.env.local
+.env.*.local
+.streamlit/secrets.toml
+
+# Databases & Vector Stores
+*.db
+*.sqlite
+*.sqlite3
+chroma_db/
+backend/chroma_db/
+
+# Redundant nested directories
+Ops-Agent-Hub-main/
+
+# Logs and debug files
+*.log
+logs/
+debug_output.txt
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
 tests/
 
-__pycache__/
-*.pyc
-*.pyo
-*.sqlite3
-*.db
-chroma_db/
+# IDE & OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
 test.pdf

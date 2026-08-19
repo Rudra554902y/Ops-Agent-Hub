@@ -7,7 +7,8 @@ Evaluation Criteria:
 3. Draft Response: "{draft_response}"
 
 Rules:
-1. Decide "Resolve" only if the retrieval score and resolution confidence are both high (>= 0.80) and the draft response directly resolves the issue without missing info.
-2. Decide "Escalate" if the score is low, info is missing, or the response contains errors.
+1. Decide "Resolve" if the retrieval score (>= 0.60) and resolution confidence (>= 0.65) indicate that relevant knowledge base documentation was found and the draft response provides clear, actionable resolution steps.
+2. Decide "Escalate" if the retrieval score is low (< 0.60), documentation is missing, or the draft response contains errors.
 3. Provide a clear reason for the decision.
 4. Output must be raw JSON conforming to the schema. Do not output markdown code blocks (such as ```json). Do not include any explanations or conversational text.
+

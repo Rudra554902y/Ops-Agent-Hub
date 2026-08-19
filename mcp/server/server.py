@@ -1,5 +1,17 @@
 import logging
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.fastmcp import FastMCP
+except ImportError:
+    try:
+        from mcp.server.mcpserver import MCPServer as FastMCP
+    except ImportError:
+        class FastMCP:
+            def __init__(self, name: str):
+                self.name = name
+            def tool(self, name: str):
+                def decorator(func):
+                    return func
+                return decorator
 from ..tools.tools import (
     search_knowledge_tool,
     notify_human_tool,

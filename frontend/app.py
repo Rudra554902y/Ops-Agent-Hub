@@ -52,8 +52,7 @@ with col1:
         <p>Submit and track your support tickets. Receive immediate email tracking links and get notified as soon as a resolution is ready.</p>
     </div>
     """, unsafe_allow_html=True)
-    if st.button("Go to Ticket Submission", type="primary", use_container_width=True):
-        st.switch_page("pages/Ticket_Submission.py")
+    st.page_link("pages/Ticket_Submission.py", label="Go to Ticket Submission", icon="📋", use_container_width=True)
 
 with col2:
     st.markdown("""
@@ -62,8 +61,7 @@ with col2:
         <p>Review escalated high-priority requests, inspect agent retrieved context, audit execution logs, and provide human-in-the-loop validation.</p>
     </div>
     """, unsafe_allow_html=True)
-    if st.button("Open Human Review Console", use_container_width=True):
-        st.switch_page("pages/Human_Review.py")
+    st.page_link("pages/Human_Review.py", label="Open Human Review Console", icon="🛠️", use_container_width=True)
 
 st.write("")
 st.write("")
@@ -72,7 +70,7 @@ with st.expander("ℹ️ About the Architecture"):
     st.markdown("""
     The Ops Agent Hub leverages a multi-agent orchestration pattern built on:
     *   **Triage Agent:** Categorizes tickets and assigns initial severity.
-    *   **Knowledge Retrieval Service:** Performs semantic searches on ChromaDB with Gemini Vision OCR capabilities.
+    *   **Knowledge Retrieval Service:** Performs semantic searches on ChromaDB with all-MiniLM-L6-v2 embeddings and Grok Vision OCR capabilities.
     *   **Action Agent:** Formulates resolutions strictly grounded in verified documentation.
     *   **Validation Agent:** Evaluates resolution confidence against thresholds to resolve automatically or route to human review.
     """)
